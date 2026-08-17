@@ -1,0 +1,18 @@
+[package]
+name = "bounded-observability-conformance"
+description = "Reusable positive and negative observability adapter conformance"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+bounded-observability-core.workspace = true
+bounded-observability-identity.workspace = true
+bounded-observability.workspace = true
+bounded-observability-openmetrics.workspace = true
+
+[lints]
+workspace = true

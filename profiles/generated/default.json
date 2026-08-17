@@ -1,0 +1,51 @@
+{
+  "envelope_kind": "metric",
+  "fields": [
+    {
+      "cardinality_role": "series",
+      "max_bytes": 64,
+      "name": "service",
+      "projection": "keep",
+      "sensitivity": "identifier",
+      "value_type": "text"
+    },
+    {
+      "cardinality_role": "metadata",
+      "max_bytes": 256,
+      "name": "credential",
+      "projection": "remove",
+      "sensitivity": "secret",
+      "value_type": "text"
+    },
+    {
+      "cardinality_role": "metadata",
+      "max_bytes": 4096,
+      "name": "payload",
+      "projection": "length_and_identity",
+      "sensitivity": "payload",
+      "value_type": "text"
+    }
+  ],
+  "limits": {
+    "max_active_series": 1024,
+    "max_envelope_bytes": 8192,
+    "max_fields": 16,
+    "max_inventory_entries": 2048,
+    "max_name_bytes": 128
+  },
+  "non_claims": [
+    "does not prove event truth",
+    "does not prove product health",
+    "does not prove exporter delivery",
+    "does not replace Valence or Cairn evidence"
+  ],
+  "observation_class": "best_effort_telemetry",
+  "profile_id": "bounded-observability.default.metric.v1",
+  "sampling": {
+    "denominator": 1,
+    "mode": "all",
+    "numerator": 1
+  },
+  "schema_version": 1,
+  "series_overflow": "deny"
+}

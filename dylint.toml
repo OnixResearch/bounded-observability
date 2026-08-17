@@ -1,0 +1,10 @@
+# The official Octet deny-all hook owns severity. This project has no disabled
+# lints, warning levels, finding baselines, or broad exceptions.
+
+[octet]
+core_source_scopes = ["crates/bounded-observability-core/src/"]
+# Four closed model files stay below this reviewed boundary. Split a file when
+# it exceeds this bound or gains a second policy owner.
+excessive_file_length_max = 400
+module_file_count_max = 12
+sealed_enum_marker = "`bounded_observability_sealed`"

@@ -1,23 +1,26 @@
 # Bounded Observability
 
-Bounded Observability will provide product-neutral admission, redaction, sampling, cardinality control, backpressure classification, and exporter contracts.
+Bounded Observability provides product-neutral admission, redaction, sampling, cardinality control, backpressure classification, and exporter contracts.
 
-A pure core will admit safe metric, event, log, and span envelopes. Thin shells will own queues, clocks, transport, persistence, and exporters.
+A pure core admits safe metric, event, log, and span envelopes. Thin shells own queues, clocks, transport, persistence, and exporters.
 
 ## Status
 
-This repository is incubating. It contains a Cairn implementation package and no Rust implementation.
+This repository is incubating. The initial Rust implementation includes bounded in-memory and OpenMetrics adapters.
 
-Stable publication requires in-memory and OpenMetrics adapters plus independent Animus and Molten pilots.
+Stable publication still requires independent Animus and Molten pilots.
 
-## Planned components
+## Components
 
+- `bounded-observability-identity`: canonical BLAKE3 framing without product meaning.
 - `bounded-observability-core`: a `no_std + alloc` functional core for safe envelopes and deterministic admission decisions.
 - `bounded-observability`: standard-library queue and sink ports with bounded in-memory adapters.
 - `bounded-observability-openmetrics`: an optional OpenMetrics projection adapter.
 - `bounded-observability-conformance`: reusable positive and negative adapter tests.
 
-Human-authored profiles will use typed Nickel. Runtime Rust will consume checked generated values.
+Human-authored profiles use typed Nickel. Runtime Rust consumes checked generated values.
+
+See `docs/architecture.md` for authority boundaries and `docs/source-inventory.md` for reviewed source patterns.
 
 ## Claim boundary
 
