@@ -50,6 +50,14 @@ The reusable suite covers:
 - exporter failure, partial delivery, delivery uncertainty, and mandatory blocking;
 - raw payload and evidence-overclaim rejection in receipts.
 
+## Immutable source
+
+The reviewed implementation object is `9876bad0b64b25aff906bbe1687012cea2a0b80c`.
+
+`Cargo.toml`, `flake.nix`, the exact Nickel profile, source inventory, conformance suite, and strict Octet gate are present in that object. `SOURCE.md` requires Cargo and Nix consumers to select the same full object.
+
+The repository has no configured publication remote. This object is local review evidence, not a stable consumer publication.
+
 ## Validation
 
 The following checks passed with remote builders disabled because the configured remote Rust source has a known hash mismatch:
