@@ -12,6 +12,7 @@ pub mod admit;
 pub mod buffer;
 pub mod evidence;
 pub mod export;
+pub mod hysteresis;
 pub mod model;
 pub mod policy;
 mod projection;

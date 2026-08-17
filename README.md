@@ -20,7 +20,7 @@ Stable publication still requires independent Animus and Molten pilots.
 
 Human-authored profiles use typed Nickel. Runtime Rust consumes checked generated values.
 
-See `docs/architecture.md` for authority boundaries and `docs/source-inventory.md` for reviewed source patterns.
+See `docs/architecture.md` for authority boundaries, `docs/source-inventory.md` for source patterns, and `docs/retention-policy.md` for the bounded-cache reference.
 
 ## Claim boundary
 
@@ -37,3 +37,4 @@ MIT. See `LICENSE`.
 - [Animus](https://github.com/OnixResearch/animus) — safe observability DTO and authority-scoped sink source.
 - [Molten](https://github.com/brittonr/aspen) — bounded canonical metrics, events, health, redaction, and exporter-failure source.
 - [Valence](https://github.com/OnixResearch/valence) — evidence identity boundary that observability must not replace.
+- `bounded-cache` at `rad:z2nfMusKusftSrcUTkZD1aX6Mirg8`, revision `82f6f016d70b11796a6a05183093a9d78ef70232` — bounded retention contract reference without parity claims.

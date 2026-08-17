@@ -5,6 +5,9 @@
 mod cases;
 mod edge;
 mod fixture;
+mod policy {
+    pub(crate) mod matrix;
+}
 
 pub(crate) const MAX_NAME_BYTES: u32 = 64;
 pub(crate) const MAX_FIELDS: u32 = 8;
@@ -82,6 +85,24 @@ pub struct ConformanceReport {
     pub negative_cases: u32,
 }
 
+/// Retention-policy conformance counts.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct RetentionConformanceReport {
+    /// Passing positive and boundary cases.
+    pub positive_cases: u32,
+    /// Passing negative cases.
+    pub negative_cases: u32,
+}
+
+/// Runs the retention-policy conformance matrix.
+///
+/// # Errors
+///
+/// Returns [`ConformanceError`] on the first unexpected result.
+pub fn run_retention_conformance() -> Result<RetentionConformanceReport, ConformanceError> {
+    crate::policy::matrix::run()
+}
+
 /// Builds one admitted metric fixture for downstream adapter tests.
 ///
 /// # Errors
@@ -132,6 +153,20 @@ mod tests {
     fn negative_conformance_cases_pass() -> Result<(), super::ConformanceError> {
         let report = super::run_conformance()?;
         assert_eq!(report.negative_cases, super::EXPECTED_NEGATIVE_CASES);
+        Ok(())
+    }
+
+    #[test]
+    fn retention_positive_cases_pass() -> Result<(), super::ConformanceError> {
+        let report = super::run_retention_conformance()?;
+        assert_eq!(report.positive_cases, super::policy::matrix::POSITIVE_CASES);
+        Ok(())
+    }
+
+    #[test]
+    fn retention_negative_cases_pass() -> Result<(), super::ConformanceError> {
+        let report = super::run_retention_conformance()?;
+        assert_eq!(report.negative_cases, super::policy::matrix::NEGATIVE_CASES);
         Ok(())
     }
 }

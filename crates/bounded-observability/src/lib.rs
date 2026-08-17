@@ -7,9 +7,11 @@
 
 mod adapter;
 mod ports;
+mod release;
 
 pub use adapter::{InMemoryQueue, InMemorySink, NoopSink};
 pub use ports::{
     ClockError, ClockPort, ExporterPort, QueueError, QueuePort, QueueWriteObservation, SinkError,
     SinkObservation, SinkPort,
 };
+pub use release::{BoundaryProbe, DeferredStore, RejectedValue, StoreError, TrimObservation};
